@@ -413,6 +413,17 @@ header{align-items:center}
 .x-rate button{min-height:38px;border-radius:8px;border:1px solid var(--rule);background:none;color:inherit;font-size:15px;font-variant-numeric:tabular-nums;padding:0}
 .x-rate button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .x-rate button.lit{border-color:var(--accent)}
+.x-scanbtn{width:100%;margin:0 0 10px}
+#ovCam.x-isbn .x-shut{visibility:hidden}
+#ovCam.x-isbn .x-cframe::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:2px;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:xscan 1.6s ease-in-out infinite}
+@keyframes xscan{0%,100%{transform:translateY(-34px)}50%{transform:translateY(34px)}}
+@media (prefers-reduced-motion:reduce){#ovCam.x-isbn .x-cframe::after{animation:none}}
+.x-shot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:64px 20px calc(24px + env(safe-area-inset-bottom))}
+.x-shot img{max-width:100%;max-height:calc(100% - 80px);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.5);object-fit:contain}
+.x-shot .row{width:100%;max-width:420px;margin:0}
+.x-q{padding-right:88px}
+.x-q button.x-qs{right:44px}
+.x-postbtn{width:100%;margin:0 0 24px}
 .x-goal{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:16px;margin:0 0 20px;position:relative}
 .x-goal svg{width:120px;height:120px;transform:rotate(-90deg)}
 .x-gtr{fill:none;stroke:var(--paper-3);stroke-width:10}
@@ -542,10 +553,173 @@ body.dark :where(button,a,input,[tabindex]):focus-visible{outline-color:var(--ac
 .card input[type=text]:focus,body.dark .card input[type=text]:focus{outline:2px solid var(--focus);outline-offset:1px}
 .ghost:disabled,.prim:disabled{opacity:1;background:var(--paper-3);color:var(--muted-2);border-color:var(--rule);cursor:not-allowed}
 body.dark .ghost:disabled,body.dark .prim:disabled{background:var(--night-2);color:var(--night-muted)}
+.x-tools{display:flex;align-items:stretch;gap:8px;margin:2px 0 22px;border-bottom:var(--hair) solid var(--rule-2)}
+body.dark .x-tools{border-bottom-color:var(--night-rule)}
+.x-tools .x-chips{flex:1;min-width:0;margin:0;border-bottom:0}
+.x-sort{position:relative;flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 2px 0 8px;color:var(--muted);font-size:15px;white-space:nowrap}
+.x-sort.on{color:var(--accent);font-weight:500}
+.x-sort .ic{width:18px;height:18px}
+.x-sort select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.x-lhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.x-lhead .x-vh{margin-bottom:0}
+.x-lhead+*{margin-top:12px}
+.x-sgh{margin:18px 0 6px}
+.x-plaque{flex:none;align-self:flex-end;height:30px;margin:0 6px 0 4px;display:grid;place-items:center;padding:0 10px;border-radius:4px;background:linear-gradient(180deg,#d9b56a,#a9792f 55%,#8a5f22);box-shadow:inset 0 1px 0 rgba(255,240,200,.6),inset 0 -1px 0 rgba(60,35,10,.5),0 3px 5px rgba(40,25,10,.35);color:#2e1c08;font-family:var(--font-display);font-size:12px;line-height:1.1;text-align:center;text-shadow:0 1px 0 rgba(255,235,190,.5)}
+.x-plaque span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.x-ser{margin:4px 0 16px}.x-ser .x-sname{flex:3}.x-ser .x-sno{flex:1}
+/* ===== v0.8 liquid glass ===== */
+:root{--r:14px;--ease-sheet:cubic-bezier(.32,.72,0,1);--ease-spring:cubic-bezier(.34,1.45,.64,1);
+ --glass:rgba(255,251,244,.58);--glass-2:rgba(255,251,244,.78);--glass-brd:rgba(255,255,255,.7);--glass-sh:0 8px 32px rgba(60,35,15,.16),0 1px 2px rgba(60,35,15,.08);
+ --glass-hi:inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25);--blur:blur(22px) saturate(180%)}
+body.dark{--glass:rgba(38,28,22,.55);--glass-2:rgba(44,33,26,.82);--glass-brd:rgba(255,235,210,.14);--glass-sh:0 10px 36px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.3);--glass-hi:inset 0 1px 0 rgba(255,240,220,.16),inset 0 -1px 0 rgba(255,240,220,.04)}
+.x-glass,.x-tabs,.x-hpill .x-hb,.x-zoom,#toast,.x-sort,.close,.x-tools .x-chips button{-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+/* header */
+.x-hpill{gap:8px}
+.x-hpill .x-hb,body.dark .x-hpill .x-hb{border-radius:50%;background:var(--glass);border:1px solid var(--glass-brd);box-shadow:var(--glass-sh),var(--glass-hi);transition:transform .35s var(--ease-spring),background .2s}
+.x-hpill .x-hb.x-acc{background:linear-gradient(180deg,oklch(46% .13 15),oklch(36% .12 15));color:#fff;border-color:rgba(255,255,255,.25)}
+.x-hpill .x-hb.x-acc[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}
+.x-hb:active,.x-zoom:active,.close:active{transform:scale(.88)}
+/* tab bar: floating capsule */
+.x-tabs,body.dark .x-tabs{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 10px);max-width:500px;margin:0 auto;border-radius:32px;padding:5px;border:1px solid var(--glass-brd);background:var(--glass);box-shadow:var(--glass-sh),var(--glass-hi)}
+.x-tabs button{min-height:54px;border-radius:26px;position:relative;z-index:1;font-size:12px;transition:color .25s}
+.x-tabs button.on::before{display:none}
+.x-tabs .x-pillbg{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:26px;background:rgba(255,255,255,.72);box-shadow:0 2px 10px rgba(60,35,15,.12),inset 0 1px 0 #fff;transition:transform .5s var(--ease-spring),width .5s var(--ease-spring);z-index:0}
+body.dark .x-tabs .x-pillbg{background:rgba(255,235,210,.12);box-shadow:inset 0 1px 0 rgba(255,240,220,.18)}
+.x-tabs button .x-ti{transition:transform .4s var(--ease-spring)}
+.x-tabs button.on .x-ti{transform:translateY(-1px) scale(1.12)}
+#app{padding-bottom:calc(env(safe-area-inset-bottom) + 112px)}
+.x-zoom,body.dark .x-zoom{border-radius:50%;background:var(--glass);border:1px solid var(--glass-brd);box-shadow:var(--glass-sh),var(--glass-hi);bottom:calc(env(safe-area-inset-bottom) + 92px);transition:transform .35s var(--ease-spring)}
+#toast{border-radius:22px;background:rgba(28,20,16,.78);color:#fbf3e6;border:1px solid rgba(255,240,220,.12);box-shadow:0 10px 30px rgba(0,0,0,.3);bottom:calc(env(safe-area-inset-bottom) + 90px);transform:translate(-50%,16px) scale(.96);transition:opacity .25s,transform .45s var(--ease-spring)}
+#toast.on{transform:translate(-50%,0) scale(1)}
+/* chips + sort */
+.x-tools,body.dark .x-tools{border-bottom:0;margin:4px 0 18px;gap:8px;align-items:center}
+.x-tools .x-chips{gap:6px;padding:4px 2px 8px;margin:-4px 0 -8px}
+.x-tools .x-chips button,body.dark .x-tools .x-chips button,.x-tools .x-chips button:first-child{padding:0 15px;min-height:38px;border-radius:19px;background:var(--glass);border:1px solid var(--glass-brd);box-shadow:var(--glass-hi),0 2px 8px rgba(60,35,15,.06);color:var(--muted);font-size:14px;transition:background .25s,color .25s,transform .3s var(--ease-spring)}
+.x-tools .x-chips button.on,body.dark .x-tools .x-chips button.on,.x-tools .x-chips button:first-child.on{background:var(--ink);color:var(--paper);border-color:transparent;box-shadow:0 4px 14px rgba(40,25,15,.25)}
+body.dark .x-tools .x-chips button.on{background:var(--cream);color:var(--night)}
+.x-tools .x-chips button:active{transform:scale(.94)}
+.x-sort{min-height:38px;padding:0 13px;border-radius:19px;background:var(--glass);border:1px solid var(--glass-brd);box-shadow:var(--glass-hi);font-size:14px}
+.x-sort.on{background:var(--accent);color:#fff;border-color:transparent}
+/* buttons */
+.prim{border-radius:999px;background:linear-gradient(180deg,oklch(45% .13 15),oklch(35% .12 15));box-shadow:0 6px 18px oklch(38% .12 15 / .35),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .3s var(--ease-spring),box-shadow .2s}
+.prim:active,.ghost:active{transform:scale(.96)}
+.ghost{border-radius:999px;background:var(--glass);border:1px solid var(--glass-brd);box-shadow:var(--glass-hi);transition:transform .3s var(--ease-spring)}
+.seg,body.dark .seg{border-radius:14px;border:0;padding:3px;gap:2px;background:rgba(120,90,60,.12);position:relative}
+body.dark .seg{background:rgba(255,235,210,.08)}
+.seg button,.seg button+button{border-radius:11px;border:0;min-height:40px;transition:background .25s,color .25s,box-shadow .25s}
+.seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(60,35,15,.14),inset 0 1px 0 #fff}
+body.dark .seg button.on{background:rgba(255,235,210,.16);color:var(--cream);box-shadow:inset 0 1px 0 rgba(255,240,220,.14)}
+.x-prow input,.card textarea,.x-search,.x-manual input{border-radius:14px}
+.x-hit{border-radius:18px;background:var(--glass-2);border:1px solid var(--glass-brd);box-shadow:var(--glass-hi),0 2px 10px rgba(60,35,15,.06);transition:transform .3s var(--ease-spring)}
+.x-hit:active{transform:scale(.98)}
+.x-q{border-radius:4px 16px 16px 4px}
+.x-sgrid div{background:var(--glass-2);border:1px solid var(--glass-brd);border-radius:18px;padding:14px;box-shadow:var(--glass-hi)}
+body.dark .x-sgrid div{background:var(--glass)}
+.x-rec button{border-radius:18px}
+.x-pal{border-radius:14px}
+/* sheets & overlays */
+.close{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transition:transform .35s var(--ease-spring)}
+.ov.cream .close,.ov:not(.dark) .close{color:var(--ink);background:var(--glass)}
+.card{border-radius:30px 30px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);position:relative;padding-top:26px}
+.sheet .grab{display:none}
+.card::before,.sheet::before{content:"";position:absolute;top:8px;left:50%;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--rule-2);opacity:.6}
+.sheet{border-radius:30px 30px 0 0;background:var(--glass-2);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glass-brd);border-bottom:0;box-shadow:0 -10px 40px rgba(0,0,0,.2),var(--glass-hi);padding-top:24px;touch-action:pan-x}
+#sheetBg{background:rgba(25,15,8,.32);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media (prefers-reduced-motion:no-preference){
+ .ov.on{animation:xfade .3s ease both}
+ .ov.on>.card,.ov.on>.x-pick,.ov.on>.x-shot{animation:xsheet .55s var(--ease-sheet) both}
+ .ov.on>.scene{animation:xpop .6s var(--ease-spring) both}
+ .ov.x-out{animation:xfadeout .28s ease both;pointer-events:none}
+ .ov.x-out>.card,.ov.x-out>.x-pick{animation:xsheetout .3s cubic-bezier(.4,0,1,1) both}
+ #sheetBg.on{animation:xfade .3s ease both}
+ #sheetBg.on .sheet{animation:xsheet .55s var(--ease-sheet) both}
+ #sheetBg.x-out{animation:xfadeout .28s ease both;pointer-events:none}
+ #sheetBg.x-out .sheet{animation:xsheetout .3s cubic-bezier(.4,0,1,1) both}
+ .x-view:not([hidden]){animation:xview .4s var(--ease-sheet) both}
+ body.x-anim .x-hits>*{animation:xrise .45s var(--ease-sheet) both;animation-delay:calc(var(--i,0) * 28ms)}
+ body.x-anim .shelf>.spine,body.x-anim .shelf>.x-face,body.x-anim .shelf>.x-stack,body.x-anim .shelf>.x-decor,body.x-anim .shelf>.x-plaque{animation:xbook .55s var(--ease-spring) both;animation-delay:calc(var(--i,0) * 22ms)}
+ .shelf>.spine,.shelf>.x-face{transition:transform .35s var(--ease-spring)}
+ .shelf>.spine:active,.shelf>.x-face:active{transform:translateY(-8px)}
+}
+@keyframes xfade{from{opacity:0}to{opacity:1}}
+@keyframes xfadeout{from{opacity:1}to{opacity:0}}
+@keyframes xsheet{from{transform:translateY(100%)}to{transform:none}}
+@keyframes xsheetout{from{transform:translateY(var(--dy,0px))}to{transform:translateY(100%)}}
+@keyframes xpop{from{opacity:0;transform:scale(.86) translateY(30px)}to{opacity:1;transform:none}}
+@keyframes xview{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes xrise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes xbook{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
+.x-dragsheet{transition:none!important;animation:none!important}
+/* v0.9 sticky large title + celebrate */
+#app{padding-top:0}
+header{position:sticky;top:0;z-index:12;margin:0 -16px 14px;padding:calc(env(safe-area-inset-top) + 14px) 16px 10px;transition:background .3s,box-shadow .3s,padding .3s}
+header::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);box-shadow:0 1px 0 var(--glass-brd),0 6px 20px rgba(40,25,10,.08)}
+body.x-scr header::before{opacity:1}
+body.x-scr header{padding-top:calc(env(safe-area-inset-top) + 6px);padding-bottom:6px}
+header h1{transition:font-size .3s var(--ease-sheet)}
+body.x-scr header h1{font-size:20px}
+header .sub{transition:opacity .2s,max-height .3s;max-height:24px;overflow:hidden}
+body.x-scr header .sub{opacity:0;max-height:0}
+body.x-scr .x-hpill{box-shadow:none}
+.x-conf{position:fixed;left:50%;top:42%;width:0;height:0;z-index:60;pointer-events:none}
+.x-conf i{position:absolute;width:8px;height:12px;border-radius:2px;opacity:0;animation:xconf 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes xconf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.x-conf{display:none}}
+
+/* v0.8.1 */
+.x-hpill,body.dark .x-hpill{gap:0;padding:3px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-brd);box-shadow:var(--glass-sh),var(--glass-hi);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.x-hpill .x-hb,body.dark .x-hpill .x-hb{width:40px;height:40px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.x-hpill .x-hb[aria-expanded=true]{background:rgba(255,255,255,.6)}
+body.dark .x-hpill .x-hb[aria-expanded=true]{background:rgba(255,235,210,.12)}
+.x-hpill .x-hb.x-acc{background:linear-gradient(180deg,oklch(46% .13 15),oklch(36% .12 15));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.x-sort{width:38px;padding:0;justify-content:center}
+.x-sort span{display:none}
+.x-sort.on::after{content:"";position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--accent)}
+.x-lhead .x-sort{width:auto;padding:0 13px}.x-lhead .x-sort span{display:inline}
+.x-lhead .x-sort.on::after{display:none}
+h1,.x-h1{font-size:25px;white-space:nowrap}
+body.dark .x-tools .x-chips button:not(.on),body.dark .x-sort:not(.on){color:var(--night-muted)}
+
+/* ===== v0.9 bindings ===== */
+.sv{border-radius:3px 3px 2px 2px;box-shadow:1px 0 0 rgba(0,0,0,.25),3px 2px 6px rgba(30,15,5,.28)}
+.sv::before,.photo .sv::before{display:block;content:"";position:absolute;inset:0;top:0;height:auto;box-shadow:none;z-index:1;pointer-events:none;background:
+ linear-gradient(rgba(240,205,130,.85),rgba(190,145,70,.85)) 0 9px/100% 2px no-repeat,
+ linear-gradient(rgba(240,205,130,.6),rgba(190,145,70,.6)) 0 14px/100% 1px no-repeat,
+ linear-gradient(rgba(240,205,130,.6),rgba(190,145,70,.6)) 0 calc(100% - 14px)/100% 1px no-repeat,
+ linear-gradient(rgba(240,205,130,.85),rgba(190,145,70,.85)) 0 calc(100% - 9px)/100% 2px no-repeat}
+.photo .sv::before{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 6px) 0 0/100% 6px no-repeat}
+.sv::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:
+ linear-gradient(90deg,rgba(0,0,0,.42) 0,rgba(0,0,0,.1) 12%,rgba(255,255,255,.16) 30%,rgba(255,255,255,.03) 46%,rgba(0,0,0,.06) 74%,rgba(0,0,0,.4) 100%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");mix-blend-mode:normal;opacity:1}
+.photo .sv::after{background:linear-gradient(90deg,rgba(0,0,0,.4) 0,rgba(0,0,0,.08) 12%,rgba(255,255,255,.14) 30%,rgba(255,255,255,0) 48%,rgba(0,0,0,.05) 76%,rgba(0,0,0,.36) 100%)}
+.sv .vt{inset:24% 3px;z-index:3;border:1px solid rgba(235,200,125,.55);border-radius:2px;background:rgba(0,0,0,.16);color:#f3e2b6;text-shadow:0 1px 1px rgba(0,0,0,.5);padding:4px 0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.x-face,.x-face:active{border-radius:2px 4px 4px 2px;overflow:visible;box-shadow:1px 0 0 #efe5d2,2px 1px 0 #d3c5a9,3px 1px 0 #ece1cc,4px 2px 0 #c9b998,5px 2px 0 #e6dac2,6px 6px 12px rgba(30,15,5,.32)}
+.x-face img{border-radius:2px 4px 4px 2px}
+.x-face::after{border-radius:2px 4px 4px 2px;box-shadow:none;background:linear-gradient(90deg,rgba(0,0,0,.35) 0,rgba(0,0,0,.05) 3%,rgba(255,255,255,.18) 4.5%,rgba(255,255,255,0) 8%),linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.14) 52%,rgba(255,255,255,0) 64%)}
+.x-face .x-fc{border-radius:2px 4px 4px 2px}
+.x-flat .sv{box-shadow:0 0 0 rgba(0,0,0,0)}
+.x-flat{filter:drop-shadow(2px 3px 3px rgba(30,15,5,.3))}
+.shelf::before{content:"";position:absolute;left:-6px;right:-6px;bottom:4px;height:90px;z-index:0;pointer-events:none;background:linear-gradient(to top,rgba(40,20,5,.16),rgba(40,20,5,.05) 45%,rgba(40,20,5,0))}
+body.dark .shelf::before{background:radial-gradient(120% 100% at 50% 100%,rgba(0,0,0,.5),rgba(0,0,0,0) 70%)}
+.shelf>:not(.x-gar){z-index:1}
+/* v1.0 3D book + wood */
+.scene{position:relative;cursor:grab}
+.scene:active{cursor:grabbing}
+.scene::after{content:"";position:absolute;left:50%;bottom:22px;width:220px;height:26px;margin-left:-110px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,0));transform:scaleX(var(--sw,1));pointer-events:none;z-index:-1;filter:blur(2px)}
+.x-sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.26) 48%,rgba(255,255,255,0) 62%) var(--sh,50%) 0/260% 100% no-repeat;mix-blend-mode:screen}
+.fr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;z-index:2;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.12) 45%,rgba(0,0,0,.08) 70%,rgba(0,0,0,0))}
+.book{will-change:transform}
+body.w-oak .shelf::after,body.w-oak .x-prev::after{background-image:url(a/shelf_oak.webp)}
+body.w-walnut .shelf::after,body.w-walnut .x-prev::after{background-image:url(a/shelf_walnut.webp)}
+body.w-white .shelf::after,body.w-white .x-prev::after{background-image:url(a/shelf_white.webp)}
+body.dark:not(.w-auto) .shelf::after{height:22px;bottom:-14px;filter:drop-shadow(0 6px 8px var(--tint-17))}
+body.dark:not(.w-auto) .x-prev::after{height:16px;bottom:4px}
+body.dark:not(.w-auto) .x-gar{display:block}
+body.w-white .shelf::before{background:linear-gradient(to top,rgba(40,20,5,.1),rgba(40,20,5,0))}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-arrow-clockwise" viewBox="0 0 256 256" fill="currentColor"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.670,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></symbol><symbol id="i-arrow-left" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.320l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.690L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-books" viewBox="0 0 256 256" fill="currentColor"><path d="M231.65,194.55,198.46,36.75a16,16,0,0,0-19-12.39L132.65,34.42a16.08,16.08,0,0,0-12.3,19l33.19,157.8A16,16,0,0,0,169.16,224a16.25,16.25,0,0,0,3.38-.36l46.81-10.06A16.09,16.09,0,0,0,231.65,194.55ZM136,50.150c0-.06,0-.09,0-.09l46.8-10,3.33,15.87L139.33,66Zm6.62,31.47,46.82-10.05,3.34,15.9L146,97.53Zm6.64,31.57,46.82-10.06,13.3,63.24-46.82,10.06ZM216,197.94l-46.8,10-3.33-15.87L212.67,182,216,197.85C216,197.91,216,197.94,216,197.94ZM104,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32ZM56,48h48V64H56Zm0,32h48v96H56Zm48,128H56V192h48v16Z"/></symbol><symbol id="i-camera" viewBox="0 0 256 256" fill="currentColor"><path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.650,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></symbol><symbol id="i-chart-bar" viewBox="0 0 256 256" fill="currentColor"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-circle-notch" viewBox="0 0 256 256" fill="currentColor"><path d="M232,128a104,104,0,0,1-208,0c0-41,23.81-78.36,60.66-95.27a8,8,0,0,1,6.68,14.54C60.15,61.59,40,93.27,40,128a88,88,0,0,0,176,0c0-34.73-20.15-66.41-51.34-80.73a8,8,0,0,1,6.68-14.54C208.19,49.64,232,87,232,128Z"/></symbol><symbol id="i-clipboard-text" viewBox="0 0 256 256" fill="currentColor"><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></symbol><symbol id="i-download-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol><symbol id="i-device-mobile" viewBox="0 0 256 256" fill="currentColor"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16Zm8,200a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96a8,8,0,0,1,8,8ZM140,60a12,12,0,1,1-12-12A12,12,0,0,1,140,60Z"/></symbol><symbol id="i-lightning" viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol><symbol id="i-gear" viewBox="0 0 256 256" fill="currentColor"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.060Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8,8,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8,8,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z"/></symbol><symbol id="i-house" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol><symbol id="i-image" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></symbol><symbol id="i-list" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-magnifying-glass" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-moon" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.910,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol><symbol id="i-pencil-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-rows" viewBox="0 0 256 256" fill="currentColor"><path d="M208,136H48a16,16,0,0,0-16,16v40a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,56H48V152H208v40Zm0-144H48A16,16,0,0,0,32,64v40a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V64A16,16,0,0,0,208,48Zm0,56H48V64H208v40Z"/></symbol><symbol id="i-squares-four" viewBox="0 0 256 256" fill="currentColor"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol><symbol id="i-trash" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol><symbol id="i-upload-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></symbol><symbol id="i-user" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.330-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-caret-down" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-list-bullets" viewBox="0 0 256 256" fill="currentColor"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></symbol><symbol id="i-user-circle" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></symbol><symbol id="i-magnifying-glass-plus" viewBox="0 0 256 256" fill="currentColor"><path d="M152,112a8,8,0,0,1-8,8H120v24a8,8,0,0,1-16,0V120H80a8,8,0,0,1,0-16h24V80a8,8,0,0,1,16,0v24h24A8,8,0,0,1,152,112Zm77.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88.11,88.11,0,1,1,11.31-11.31l50.07,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/></symbol><symbol id="i-magnifying-glass-minus" viewBox="0 0 256 256" fill="currentColor"><path d="M152,112a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h64A8,8,0,0,1,152,112Zm77.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88.11,88.11,0,1,1,11.31-11.31l50.07,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-arrow-clockwise" viewBox="0 0 256 256" fill="currentColor"><path d="M240,56v48a8,8,0,0,1-8,8H184a8,8,0,0,1,0-16H211.4L184.81,71.64l-.25-.24a80,80,0,1,0-1.670,114.78,8,8,0,0,1,11,11.63A95.44,95.44,0,0,1,128,224h-1.32A96,96,0,1,1,195.75,60L224,85.8V56a8,8,0,1,1,16,0Z"/></symbol><symbol id="i-arrow-left" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H59.31l58.35,58.34a8,8,0,0,1-11.32,11.320l-72-72a8,8,0,0,1,0-11.32l72-72a8,8,0,0,1,11.32,11.32L59.31,120H216A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.690L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></symbol><symbol id="i-books" viewBox="0 0 256 256" fill="currentColor"><path d="M231.65,194.55,198.46,36.75a16,16,0,0,0-19-12.39L132.65,34.42a16.08,16.08,0,0,0-12.3,19l33.19,157.8A16,16,0,0,0,169.16,224a16.25,16.25,0,0,0,3.38-.36l46.81-10.06A16.09,16.09,0,0,0,231.65,194.55ZM136,50.150c0-.06,0-.09,0-.09l46.8-10,3.33,15.87L139.33,66Zm6.62,31.47,46.82-10.05,3.34,15.9L146,97.53Zm6.64,31.57,46.82-10.06,13.3,63.24-46.82,10.06ZM216,197.94l-46.8,10-3.33-15.87L212.67,182,216,197.85C216,197.91,216,197.94,216,197.94ZM104,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V48A16,16,0,0,0,104,32ZM56,48h48V64H56Zm0,32h48v96H56Zm48,128H56V192h48v16Z"/></symbol><symbol id="i-camera" viewBox="0 0 256 256" fill="currentColor"><path d="M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.650,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z"/></symbol><symbol id="i-chart-bar" viewBox="0 0 256 256" fill="currentColor"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-circle-notch" viewBox="0 0 256 256" fill="currentColor"><path d="M232,128a104,104,0,0,1-208,0c0-41,23.81-78.36,60.66-95.27a8,8,0,0,1,6.68,14.54C60.15,61.59,40,93.27,40,128a88,88,0,0,0,176,0c0-34.73-20.15-66.41-51.34-80.73a8,8,0,0,1,6.68-14.54C208.19,49.64,232,87,232,128Z"/></symbol><symbol id="i-clipboard-text" viewBox="0 0 256 256" fill="currentColor"><path d="M168,152a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,152Zm-8-40H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16Zm56-64V216a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V48A16,16,0,0,1,56,32H92.26a47.92,47.92,0,0,1,71.48,0H200A16,16,0,0,1,216,48ZM96,64h64a32,32,0,0,0-64,0ZM200,48H173.25A47.93,47.93,0,0,1,176,64v8a8,8,0,0,1-8,8H88a8,8,0,0,1-8-8V64a47.93,47.93,0,0,1,2.75-16H56V216H200Z"/></symbol><symbol id="i-download-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></symbol><symbol id="i-device-mobile" viewBox="0 0 256 256" fill="currentColor"><path d="M176,16H80A24,24,0,0,0,56,40V216a24,24,0,0,0,24,24h96a24,24,0,0,0,24-24V40A24,24,0,0,0,176,16Zm8,200a8,8,0,0,1-8,8H80a8,8,0,0,1-8-8V40a8,8,0,0,1,8-8h96a8,8,0,0,1,8,8ZM140,60a12,12,0,1,1-12-12A12,12,0,0,1,140,60Z"/></symbol><symbol id="i-lightning" viewBox="0 0 256 256" fill="currentColor"><path d="M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z"/></symbol><symbol id="i-gear" viewBox="0 0 256 256" fill="currentColor"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm88-29.84q.06-2.16,0-4.32l14.92-18.64a8,8,0,0,0,1.48-7.06,107.21,107.21,0,0,0-10.88-26.25,8,8,0,0,0-6-3.93l-23.72-2.64q-1.48-1.56-3-3L186,40.54a8,8,0,0,0-3.94-6,107.71,107.71,0,0,0-26.25-10.87,8,8,0,0,0-7.06,1.49L130.16,40Q128,40,125.84,40L107.2,25.11a8,8,0,0,0-7.06-1.48A107.6,107.6,0,0,0,73.89,34.51a8,8,0,0,0-3.93,6L67.32,64.27q-1.56,1.49-3,3L40.54,70a8,8,0,0,0-6,3.94,107.71,107.71,0,0,0-10.87,26.25,8,8,0,0,0,1.49,7.06L40,125.84Q40,128,40,130.16L25.11,148.8a8,8,0,0,0-1.48,7.06,107.21,107.21,0,0,0,10.88,26.25,8,8,0,0,0,6,3.93l23.72,2.64q1.49,1.56,3,3L70,215.46a8,8,0,0,0,3.94,6,107.71,107.71,0,0,0,26.25,10.87,8,8,0,0,0,7.06-1.49L125.84,216q2.16.06,4.32,0l18.64,14.92a8,8,0,0,0,7.06,1.48,107.21,107.21,0,0,0,26.25-10.88,8,8,0,0,0,3.93-6l2.64-23.72q1.56-1.48,3-3L215.46,186a8,8,0,0,0,6-3.94,107.71,107.71,0,0,0,10.87-26.25,8,8,0,0,0-1.49-7.060Zm-16.1-6.5a73.93,73.93,0,0,1,0,8.68,8,8,0,0,0,1.74,5.48l14.19,17.73a91.57,91.57,0,0,1-6.23,15L187,173.11a8,8,0,0,0-5.1,2.64,74.11,74.11,0,0,1-6.14,6.14,8,8,0,0,0-2.64,5.1l-2.51,22.58a91.32,91.32,0,0,1-15,6.23l-17.74-14.19a8,8,0,0,0-5-1.75h-.48a73.93,73.93,0,0,1-8.68,0,8,8,0,0,0-5.48,1.74L100.45,215.8a91.57,91.57,0,0,1-15-6.23L82.89,187a8,8,0,0,0-2.64-5.1,74.11,74.11,0,0,1-6.14-6.14,8,8,0,0,0-5.1-2.64L46.43,170.6a91.32,91.32,0,0,1-6.23-15l14.19-17.74a8,8,0,0,0,1.74-5.48,73.93,73.93,0,0,1,0-8.68,8,8,0,0,0-1.74-5.48L40.2,100.45a91.57,91.57,0,0,1,6.23-15L69,82.89a8,8,0,0,0,5.1-2.64,74.11,74.11,0,0,1,6.14-6.14A8,8,0,0,0,82.89,69L85.4,46.43a91.32,91.32,0,0,1,15-6.23l17.74,14.19a8,8,0,0,0,5.48,1.74,73.93,73.93,0,0,1,8.68,0,8,8,0,0,0,5.48-1.74L155.55,40.2a91.57,91.57,0,0,1,15,6.23L173.11,69a8,8,0,0,0,2.64,5.1,74.11,74.11,0,0,1,6.14,6.14,8,8,0,0,0,5.1,2.64l22.58,2.51a91.32,91.32,0,0,1,6.23,15l-14.19,17.74A8,8,0,0,0,199.87,123.66Z"/></symbol><symbol id="i-house" viewBox="0 0 256 256" fill="currentColor"><path d="M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z"/></symbol><symbol id="i-image" viewBox="0 0 256 256" fill="currentColor"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z"/></symbol><symbol id="i-list" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></symbol><symbol id="i-magnifying-glass" viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></symbol><symbol id="i-moon" viewBox="0 0 256 256" fill="currentColor"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.910,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></symbol><symbol id="i-pencil-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M227.31,73.37,182.63,28.68a16,16,0,0,0-22.63,0L36.69,152A15.86,15.86,0,0,0,32,163.31V208a16,16,0,0,0,16,16H92.69A15.86,15.86,0,0,0,104,219.31L227.31,96a16,16,0,0,0,0-22.63ZM92.69,208H48V163.31l88-88L180.69,120ZM192,108.68,147.31,64l24-24L216,84.68Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256" fill="currentColor"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></symbol><symbol id="i-rows" viewBox="0 0 256 256" fill="currentColor"><path d="M208,136H48a16,16,0,0,0-16,16v40a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V152A16,16,0,0,0,208,136Zm0,56H48V152H208v40Zm0-144H48A16,16,0,0,0,32,64v40a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V64A16,16,0,0,0,208,48Zm0,56H48V64H208v40Z"/></symbol><symbol id="i-squares-four" viewBox="0 0 256 256" fill="currentColor"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></symbol><symbol id="i-trash" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></symbol><symbol id="i-upload-simple" viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z"/></symbol><symbol id="i-user" viewBox="0 0 256 256" fill="currentColor"><path d="M230.92,212c-15.23-26.330-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol><symbol id="i-caret-down" viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-list-bullets" viewBox="0 0 256 256" fill="currentColor"><path d="M80,64a8,8,0,0,1,8-8H216a8,8,0,0,1,0,16H88A8,8,0,0,1,80,64Zm136,56H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Zm0,64H88a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16ZM44,52A12,12,0,1,0,56,64,12,12,0,0,0,44,52Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,116Zm0,64a12,12,0,1,0,12,12A12,12,0,0,0,44,180Z"/></symbol><symbol id="i-user-circle" viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24ZM74.08,197.5a64,64,0,0,1,107.84,0,87.83,87.83,0,0,1-107.84,0ZM96,120a32,32,0,1,1,32,32A32,32,0,0,1,96,120Zm97.76,66.41a79.66,79.66,0,0,0-36.06-28.75,48,48,0,1,0-59.4,0,79.66,79.66,0,0,0-36.06,28.75,88,88,0,1,1,131.52,0Z"/></symbol><symbol id="i-magnifying-glass-plus" viewBox="0 0 256 256" fill="currentColor"><path d="M152,112a8,8,0,0,1-8,8H120v24a8,8,0,0,1-16,0V120H80a8,8,0,0,1,0-16h24V80a8,8,0,0,1,16,0v24h24A8,8,0,0,1,152,112Zm77.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88.11,88.11,0,1,1,11.31-11.31l50.07,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/></symbol><symbol id="i-magnifying-glass-minus" viewBox="0 0 256 256" fill="currentColor"><path d="M152,112a8,8,0,0,1-8,8H80a8,8,0,0,1,0-16h64A8,8,0,0,1,152,112Zm77.66,117.66a8,8,0,0,1-11.32,0l-50.06-50.07a88.11,88.11,0,1,1,11.31-11.31l50.07,50.06A8,8,0,0,1,229.66,229.66ZM112,184a72,72,0,1,0-72-72A72.08,72.08,0,0,0,112,184Z"/></symbol><symbol id="i-barcode" viewBox="0 0 256 256" fill="currentColor"><path d="M232,48V88a8,8,0,0,1-16,0V56H184a8,8,0,0,1,0-16h40A8,8,0,0,1,232,48ZM72,200H40V168a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16Zm152-40a8,8,0,0,0-8,8v32H184a8,8,0,0,0,0,16h40a8,8,0,0,0,8-8V168A8,8,0,0,0,224,160ZM32,96a8,8,0,0,0,8-8V56H72a8,8,0,0,0,0-16H32a8,8,0,0,0-8,8V88A8,8,0,0,0,32,96ZM80,80a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,80,80Zm104,88V88a8,8,0,0,0-16,0v80a8,8,0,0,0,16,0ZM144,80a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,144,80Zm-32,0a8,8,0,0,0-8,8v80a8,8,0,0,0,16,0V88A8,8,0,0,0,112,80Z"/></symbol><symbol id="i-share-network" viewBox="0 0 256 256" fill="currentColor"><path d="M176,160a39.89,39.89,0,0,0-28.62,12.09l-46.1-29.63a39.8,39.8,0,0,0,0-28.92l46.1-29.63a40,40,0,1,0-8.66-13.45l-46.1,29.63a40,40,0,1,0,0,55.82l46.1,29.63A40,40,0,1,0,176,160Zm0-128a24,24,0,1,1-24,24A24,24,0,0,1,176,32ZM64,152a24,24,0,1,1,24-24A24,24,0,0,1,64,152Zm112,72a24,24,0,1,1,24-24A24,24,0,0,1,176,224Z"/></symbol><symbol id="i-frame-corners" viewBox="0 0 256 256" fill="currentColor"><path d="M200,80v32a8,8,0,0,1-16,0V88H160a8,8,0,0,1,0-16h32A8,8,0,0,1,200,80ZM96,168H72V144a8,8,0,0,0-16,0v32a8,8,0,0,0,8,8H96a8,8,0,0,0,0-16ZM232,56V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V56A16,16,0,0,1,40,40H216A16,16,0,0,1,232,56ZM216,200V56H40V200H216Z"/></symbol><symbol id="i-sort-ascending" viewBox="0 0 256 256" fill="currentColor"><path d="M128,128a8,8,0,0,1-8,8H48a8,8,0,0,1,0-16h72A8,8,0,0,1,128,128ZM48,72H184a8,8,0,0,0,0-16H48a8,8,0,0,0,0,16Zm56,112H48a8,8,0,0,0,0,16h56a8,8,0,0,0,0-16Zm125.66-21.66a8,8,0,0,0-11.32,0L192,188.69V112a8,8,0,0,0-16,0v76.69l-26.34-26.35a8,8,0,0,0-11.32,11.32l40,40a8,8,0,0,0,11.32,0l40-40A8,8,0,0,0,229.66,162.34Z"/></symbol></svg>
 <div id="app">
   <header>
     <div class="t"><h1 class="x-h1">Моя библиотека <svg class="ic x-caret" aria-hidden="true"><use href="#i-caret-down"/></svg></h1><div class="sub" id="count"></div></div>
@@ -557,7 +731,7 @@ body.dark .ghost:disabled,body.dark .prim:disabled{background:var(--night-2);col
   </header>
   <label class="x-search x-hsearch" id="hSearch" hidden><svg class="ic" aria-hidden="true"><use href="#i-magnifying-glass"/></svg><input type="search" id="shelfQ" placeholder="Название или автор" enterkeyhint="search" autocomplete="off" aria-label="Поиск по названию или автору"></label>
   <div class="x-view" id="vLib">
-    <div class="x-chips" id="chips" role="group" aria-label="Показать книги"></div>
+    <div class="x-tools"><div class="x-chips" id="chips" role="group" aria-label="Показать книги"></div><label class="x-sort" id="sortLib"><svg class="ic" aria-hidden="true"><use href="#i-sort-ascending"/></svg><span></span><select aria-label="Сортировка"></select></label></div>
     <div id="shelfWrap"><div id="shelves"></div></div>
   </div>
   <div class="x-view" id="vHome" hidden></div>
@@ -568,8 +742,8 @@ body.dark .ghost:disabled,body.dark .prim:disabled{background:var(--night-2);col
 <nav class="x-tabs" id="tabs" aria-label="Разделы">
   <button data-tab="home"><span class="x-ti"><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg></span>Главная</button>
   <button data-tab="list"><span class="x-ti"><svg class="ic" aria-hidden="true"><use href="#i-list-bullets"/></svg></span>Книги</button>
-  <button data-tab="lib" class="on" aria-current="page"><span class="x-ti"><svg class="ic" aria-hidden="true"><use href="#i-books"/></svg></span>Библиотека</button>
-  <button data-tab="stats"><span class="x-ti"><svg class="ic" aria-hidden="true"><use href="#i-chart-bar"/></svg></span>Статистика</button>
+  <button data-tab="lib" class="on" aria-current="page"><span class="x-ti"><svg class="ic" aria-hidden="true"><use href="#i-books"/></svg></span>Полка</button>
+  <button data-tab="stats"><span class="x-ti"><svg class="ic" aria-hidden="true"><use href="#i-chart-bar"/></svg></span>Итоги</button>
   <button data-tab="prof" id="gear" aria-label="Профиль и настройки"><span class="x-ti"><svg class="ic" aria-hidden="true"><use href="#i-user-circle"/></svg></span>Профиль</button>
 </nav>
 
@@ -595,7 +769,7 @@ body.dark .ghost:disabled,body.dark .prim:disabled{background:var(--night-2);col
   <p class="x-chint" id="camHint"><svg class="ic" aria-hidden="true"><use href="#i-device-mobile"/></svg> <span id="camHintT">Совмести корешок с рамкой</span></p>
   <div class="x-ctop">
     <button type="button" class="x-cround" id="camClose" aria-label="Закрыть"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
-    <div class="x-cseg" role="group" aria-label="Что снимаем"><button type="button" data-m="cover" aria-pressed="false">Обложка</button><button type="button" data-m="spine" aria-pressed="true">Корешок</button></div>
+    <div class="x-cseg" role="group" aria-label="Что снимаем"><button type="button" data-m="cover" aria-pressed="false">Обложка</button><button type="button" data-m="spine" aria-pressed="true">Корешок</button><button type="button" data-m="isbn" aria-pressed="false">ISBN</button></div>
     <button type="button" class="x-cround" id="camFlash" aria-label="Вспышка" aria-pressed="false" hidden><svg class="ic" aria-hidden="true"><use href="#i-lightning"/></svg></button>
   </div>
   <div class="x-cbot">
@@ -654,6 +828,7 @@ body.dark .ghost:disabled,body.dark .prim:disabled{background:var(--night-2);col
   <div class="bar"><button class="tbtn" id="pickBack">Назад</button><h2>Другая книга</h2><span class="tbtn"></span></div>
   <div class="x-pick">
     <label class="x-search"><svg class="ic" aria-hidden="true"><use href="#i-magnifying-glass"/></svg><input type="search" id="pickQ" placeholder="Название или автор" enterkeyhint="search" autocomplete="off" aria-label="Название или автор"></label>
+    <button type="button" class="ghost x-scanbtn" id="pickScan"><svg class="ic" aria-hidden="true"><use href="#i-barcode"/></svg> Сканировать штрихкод</button>
     <p class="x-pmsg" id="pickMsg" aria-live="polite"></p>
     <form class="x-manual" id="manual" autocomplete="off"><h3>Добавить вручную</h3><p>Русские издания каталоги знают плохо. Впишите сами, обложку можно сфотографировать позже.</p>
       <input id="mTitle" placeholder="Название" required enterkeyhint="next" aria-label="Название">
@@ -665,6 +840,10 @@ body.dark .ghost:disabled,body.dark .prim:disabled{background:var(--night-2);col
 </section>
 
 <div class="x-sfail" id="saveFail" role="alert"><svg class="ic" aria-hidden="true"><use href="#i-download-simple"/></svg><p><b>Изменения не сохранились</b>Браузеру не хватило места. Сохраните полку файлом, чтобы ничего не потерять.</p><button type="button" class="prim" id="sfSave">Сохранить полку</button><button type="button" class="x-sfx" id="sfClose" aria-label="Скрыть"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+<section class="ov dark" id="ovShot" aria-label="Картинка">
+  <button class="close" id="shotClose" aria-label="Закрыть"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <div class="x-shot"><img id="shotImg" alt=""><div class="row"><button type="button" class="prim" id="shotShare"><svg class="ic" aria-hidden="true"><use href="#i-share-network"/></svg> Поделиться</button><button type="button" class="ghost" id="shotSave"><svg class="ic" aria-hidden="true"><use href="#i-download-simple"/></svg> Сохранить</button></div></div>
+</section>
 <!-- book modal -->
 <section class="ov dark" id="ovBook">
   <button class="close" id="bookClose" aria-label="Закрыть"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
@@ -684,6 +863,8 @@ body.dark .ghost:disabled,body.dark .prim:disabled{background:var(--night-2);col
     </div>
     <div class="x-pane" id="pMain">
     <div class="seg" id="bookSeg"></div>
+    <div class="x-prow x-ser"><label class="x-sname">Серия<input type="text" id="sName" list="sList" placeholder="Например, Гарри Поттер" autocomplete="off" enterkeyhint="done"></label><label class="x-sno">Номер<input type="number" inputmode="numeric" id="sNo" min="1" max="999"></label></div>
+    <datalist id="sList"></datalist>
     <div class="x-ptop"><span class="x-lab">Оценка</span><b id="rVal"></b></div>
     <div class="x-rate" id="rate" role="radiogroup" aria-label="Оценка от 1 до 10"></div>
     <div class="x-prog">
@@ -711,6 +892,8 @@ body.dark .ghost:disabled,body.dark .prim:disabled{background:var(--night-2);col
     <div class="stats" id="stats"></div>
     <p class="x-lab">Вид полки</p>
     <div class="seg x-vseg" id="viewSeg" role="group" aria-label="Вид полки"></div>
+    <p class="x-lab">Дерево полок</p>
+    <div class="seg" id="woodSeg" role="group" aria-label="Дерево полок"><button type="button" data-w="auto">Авто</button><button type="button" data-w="oak">Дуб</button><button type="button" data-w="walnut">Орех</button><button type="button" data-w="white">Белое</button></div>
     <button class="x-switch" id="garBtn" role="switch" aria-checked="true"><span><svg class="ic" aria-hidden="true"><use href="#i-lightning"/></svg> Гирлянда на полках</span><i></i></button>
     <button class="x-switch" id="themeBtn" role="switch" aria-checked="false"><span><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg> Тёмная тема</span><i></i></button>
     <button class="ghost" id="save"><svg class="ic" aria-hidden="true"><use href="#i-download-simple"/></svg> Сохранить полку</button>
@@ -831,8 +1014,36 @@ function spineW(b){
 var DISPS=[["spine","Корешком"],["cover","Обложкой"],["flat","Лёжа"]];
 var VIEWS=[["spines","Корешки","i-rows"],["covers","Обложки","i-squares-four"],["mixed","Вперемешку","i-books"]];
 var FILTERS=[["all","Все"]].concat(ST);
-var VIEW_KEY="bookshelf-v01-view",view={view:"mixed",filter:"all"};
-try{var vs=JSON.parse(localStorage.getItem(VIEW_KEY)||"{}");if(VIEWS.some(function(v){return v[0]===vs.view}))view.view=vs.view;if(FILTERS.some(function(v){return v[0]===vs.filter}))view.filter=vs.filter}catch(e){}
+var VIEW_KEY="bookshelf-v01-view",view={view:"mixed",filter:"all",sort:"manual"};
+var SORTS=[["manual","Свой порядок","Свой порядок"],["author","По автору","Автор"],["title","По названию","Название"],["series","По сериям","Серии"],["rating","По оценке","Оценка"],["added","Сначала новые","Новые"],["status","По статусу","Статус"],["color","По цвету","Цвет"]];
+try{var vs=JSON.parse(localStorage.getItem(VIEW_KEY)||"{}");if(VIEWS.some(function(v){return v[0]===vs.view}))view.view=vs.view;if(FILTERS.some(function(v){return v[0]===vs.filter}))view.filter=vs.filter;if(SORTS.some(function(v){return v[0]===vs.sort}))view.sort=vs.sort}catch(e){}
+var coll=window.Intl&&Intl.Collator?new Intl.Collator("ru",{numeric:true,sensitivity:"base"}):{compare:function(a,b){return a<b?-1:a>b?1:0}};
+function surname(a){a=String(a||"").split(",")[0].trim();var w=a.split(/\s+/);return w[w.length-1]||""}
+function hueOf(c){var n=parseInt(String(c).slice(1),16),r=(n>>16)/255,g=(n>>8&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn,h=0;if(!d)return 400+mx;if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;return (h*60+360)%360}
+var STO={reading:0,plan:1,done:2};
+function serOf(b){return String(b.series||"").trim()}
+function sortBooks(arr){
+  var k=view.sort;if(k==="manual")return arr.slice();
+  var ix=new Map();books.forEach(function(b,i){ix.set(b,i)});
+  function t(a,b){return coll.compare(a.title||"",b.title||"")||ix.get(a)-ix.get(b)}
+  var f={
+    author:function(a,b){return coll.compare(surname(a.author)||"я",surname(b.author)||"я")||coll.compare(serOf(a),serOf(b))||(+a.seriesNo||0)-(+b.seriesNo||0)||t(a,b)},
+    title:t,
+    rating:function(a,b){return (+b.rating||0)-(+a.rating||0)||t(a,b)},
+    added:function(a,b){return ((b.addedAt||ix.get(b))-(a.addedAt||ix.get(a)))},
+    status:function(a,b){return STO[a.status]-STO[b.status]||t(a,b)},
+    color:function(a,b){return hueOf(bColor(a))-hueOf(bColor(b))||t(a,b)},
+    series:function(a,b){var sa=serOf(a),sb=serOf(b);if(!sa!==!sb)return sa?-1:1;return coll.compare(sa,sb)||(+a.seriesNo||999)-(+b.seriesNo||999)||coll.compare(surname(a.author),surname(b.author))||t(a,b)}
+  }[k];
+  return arr.slice().sort(f);
+}
+function sortedList(list){if(view.sort==="manual")return list;var bs=sortBooks(list.filter(function(b){return !isDecor(b)})),j=0;return list.map(function(b){return isDecor(b)?b:bs[j++]})}
+function fillSort(id){var l=$(id);if(!l)return;var sel=l.querySelector("select"),sp=l.querySelector("span");
+  if(!sel.options.length)SORTS.forEach(function(o){var op=document.createElement("option");op.value=o[0];op.textContent=o[1];sel.appendChild(op)});
+  sel.value=view.sort;var cur=SORTS.filter(function(o){return o[0]===view.sort})[0];sp.textContent=cur[2];
+  l.classList.toggle("on",view.sort!=="manual");
+  sel.onchange=function(){view.sort=sel.value;saveView();render();if(view.sort!=="manual"&&tab==="lib")toast("Порядок вернётся, если выбрать «Свой порядок»")};
+}
 function saveView(){try{localStorage.setItem(VIEW_KEY,JSON.stringify(view))}catch(e){}}
 function normBook(b){if(isDecor(b)){b.size=b.size||"m";return b}if(!DISPS.some(function(d){return d[0]===b.display}))b.display="spine";if(!SIZE_H[b.size])b.size="auto";return b}
 function effDisp(b){return view.view==="spines"?"spine":view.view==="covers"?"cover":(b.display||"spine")}
@@ -877,17 +1088,18 @@ function renderViews(){
         g.appendChild(bookBtn(b,"x-cov",'<span class="x-face">'+(b.cover?'<img src="'+im(b.cover)+'" alt="">':'<span class="x-fc" style="background-color:'+bColor(b)+'"><b>'+esc(b.title)+'</b></span>')+'</span><b>'+esc(b.title||"Без названия")+'</b><small>'+esc(b.author||"Автор не указан")+(pct(b)!=null?' · '+pct(b)+'%':'')+'</small>'+(pct(b)!=null?'<span class="x-pbar"><i style="width:'+pct(b)+'%"></i></span>':'')));
       });h.appendChild(g)}
   }else if(tab==="list"){
-    var l=$("vList");l.innerHTML='<h2 class="x-vh">Все книги</h2>';
-    var fl=ob.filter(qMatch);
+    var l=$("vList");l.innerHTML='<div class="x-lhead"><h2 class="x-vh">Все книги</h2><label class="x-sort" id="sortList"><svg class="ic" aria-hidden="true"><use href="#i-sort-ascending"/></svg><span></span><select aria-label="Сортировка"></select></label></div>';fillSort("sortList");
+    var fl=sortBooks(ob.filter(qMatch)),lastS=null;
     if(!ob.length)l.appendChild(blank("i-books","Книг пока нет."));
     else if(!fl.length)l.appendChild(blank("i-magnifying-glass","Ничего не найдено."));
     else{var w=document.createElement("div");w.className="x-hits";
       fl.forEach(function(b){
-        w.appendChild(bookBtn(b,"x-hit",thumbHTML(b)+'<span class="x-ht"><b>'+esc(b.title||"Без названия")+'</b><small>'+esc(b.author||"Автор не указан")+'</small><span class="x-st">'+esc(STN[b.status]||"Хочу прочитать")+(b.rating?" · "+b.rating+"/10":"")+'</span></span>'));
-      });l.appendChild(w)}
+        if(view.sort==="series"){var sn=serOf(b);if(sn!==lastS){var hh=document.createElement("h3");hh.className="x-sh x-sgh";hh.textContent=sn||"Без серии";w.appendChild(hh);lastS=sn}}
+        w.appendChild(bookBtn(b,"x-hit",thumbHTML(b)+'<span class="x-ht"><b>'+esc(b.title||"Без названия")+'</b><small>'+esc(b.author||"Автор не указан")+(serOf(b)?' · '+esc(serOf(b))+(b.seriesNo?', №'+b.seriesNo:''):'')+'</small><span class="x-st">'+esc(STN[b.status]||"Хочу прочитать")+(b.rating?" · "+b.rating+"/10":"")+'</span></span>'));
+      });[].forEach.call(w.children,function(c,i){c.style.setProperty("--i",Math.min(i,20))});l.appendChild(w)}
   }else if(tab==="stats"){
     $("vStats").innerHTML=statsHTML(ob);
-    var gi=$("goalIn");if(gi)gi.onchange=function(){var v=Math.max(1,Math.min(365,Math.round(+this.value||0)));if(!v)return;try{localStorage.setItem(GOAL_KEY,v)}catch(e){}goal=v;render()};
+    var pb=$("posterBtn");if(pb)pb.onclick=makePoster;var gi=$("goalIn");if(gi)gi.onchange=function(){var v=Math.max(1,Math.min(365,Math.round(+this.value||0)));if(!v)return;try{localStorage.setItem(GOAL_KEY,v)}catch(e){}goal=v;render()};
     [].forEach.call($("vStats").querySelectorAll("[data-open]"),function(b){b.onclick=function(){openBook(b.dataset.open)}});
   }
 }
@@ -916,15 +1128,16 @@ function statsHTML(ob){
   if(withP.length>1){var srt=withP.slice().sort(function(a,b){return b.pages-a.pages}),L=srt[0],S=srt[srt.length-1];
     h+='<h3 class="x-sh">Рекорды</h3><div class="x-rec"><button type="button" data-open="'+L.id+'"><span>Самая толстая</span><b>'+esc(L.title)+'</b><small>'+L.pages+' стр.</small></button><button type="button" data-open="'+S.id+'"><span>Самая короткая</span><b>'+esc(S.title)+'</b><small>'+S.pages+' стр.</small></button></div>'}
   h+='<h3 class="x-sh">Палитра полки</h3><div class="x-pal">'+ob.map(function(b){return '<i style="background:'+bColor(b)+'" title="'+esc(b.title)+'"></i>'}).join("")+'</div>';
+  h+='<button type="button" class="prim x-postbtn" id="posterBtn"><svg class="ic" aria-hidden="true"><use href="#i-frame-corners"/></svg> Постер полки</button>';
   return h;
 }
 function setTab(t){
   if(t==="prof"){openSheet();return}
-  tab=t;
+  tab=t;xAnim();
   if(t!=="lib"&&arranging)setArrange(false);
   ["home","list","lib","stats"].forEach(function(k){$("v"+k.charAt(0).toUpperCase()+k.slice(1)).hidden=k!==t});
   [].forEach.call(document.querySelectorAll("#tabs [data-tab]"),function(b){var on=b.dataset.tab===t;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  $("zoomBtn").hidden=t!=="lib";
+  $("zoomBtn").hidden=t!=="lib";if(window.movePill)movePill();
   render();window.scrollTo(0,0);
 }
 [].forEach.call(document.querySelectorAll("#tabs [data-tab]"),function(b){if(b.dataset.tab!=="prof")b.onclick=function(){setTab(b.dataset.tab)}});
@@ -949,19 +1162,24 @@ function render(){
   var avail=$("shelfWrap").clientWidth/zoom-20, row=null, used=0;
   function newRow(){row=document.createElement("div");row.className="shelf";addGar(row);box.appendChild(row);used=0}
   newRow();
-  var list=books.filter(function(b){return isDecor(b)?!q:(view.filter==="all"||b.status===view.filter)&&qMatch(b)});
+  var list=sortedList(books.filter(function(b){return isDecor(b)?!q:(view.filter==="all"||b.status===view.filter)&&qMatch(b)}));
+  fillSort("sortLib");
   if(!nb){var e=document.createElement("div");e.className="empty serif";e.innerHTML='Полка пуста. Нажмите <svg class="ic" aria-label="плюс"><use href="#i-plus"/></svg>, чтобы добавить книгу.';row.appendChild(e)}
   else if(!list.some(function(b){return !isDecor(b)})){var e2=document.createElement("div");e2.className="empty serif";e2.textContent=q?"Ничего не найдено.":"Здесь пока нет книг.";row.appendChild(e2)}
-  var items=[];
+  var items=[],lastSer=null;
   list.forEach(function(b){
     if(isDecor(b)){items.push({decor:true,b:b});return}
+    if(view.sort==="series"){var sn=serOf(b);if(sn&&sn!==lastSer)items.push({plaque:sn});lastSer=sn}
     var d=effDisp(b),last=items[items.length-1];
     if(d==="flat"&&last&&last.flat)last.books.push(b);
     else items.push(d==="flat"?{flat:true,books:[b]}:{d:d,b:b});
   });
   items.forEach(function(it){
     var el,w,b=it.b;
-    if(it.decor){
+    if(it.plaque){
+      el=document.createElement("div");el.className="x-plaque";el.setAttribute("role","note");el.innerHTML='<span>'+esc(it.plaque)+'</span>';
+      w=Math.min(132,Math.max(64,Math.round(it.plaque.length*7.2+26)));el.style.width=w+"px";
+    }else if(it.decor){
       var dk=DECOR[b.kind],dh=dk.h;w=Math.round(dh*dk.asp);
       el=document.createElement("div");el.className="x-decor";el.dataset.kind=b.kind;el.dataset.id=b.id;
       el.style.width=w+"px";el.style.height=dh+"px";el.setAttribute("role","img");el.setAttribute("aria-label",dk.label);
@@ -988,12 +1206,17 @@ function render(){
       var bw=Math.max(44,w),m=(bw-w)/2,bh=bookH(b);el.style.width=bw+"px";el.style.margin="0 -"+m+"px";el.style.height=bh+"px";
       el.innerHTML=svHTML(b,w,bh);aria(el,b);
     }
-    if(used&&used+w+3>avail)newRow();
+    if(used&&used+w+3>avail){var pl=row.lastElementChild&&row.lastElementChild.classList.contains("x-plaque")?row.lastElementChild:null;
+      var plw=pl?parseInt(pl.style.width,10)+13:0;
+      if(pl&&used>plw+4){pl.remove();newRow();row.appendChild(pl);used=plw}else if(!pl)newRow()}
     used+=w+3;
-    row.appendChild(el);
+    el.style.setProperty("--i",Math.min(40,row.parentNode?box.querySelectorAll(".shelf>*").length:0));row.appendChild(el);
   });
   for(var k=box.children.length;k<3;k++){var r=document.createElement("div");r.className="shelf";addGar(r);box.appendChild(r)}
 }
+var WOOD_KEY="bookshelf-wood",wood="auto";try{wood=localStorage.getItem(WOOD_KEY)||"auto"}catch(e){}
+function applyWood(w){wood=w;document.body.classList.remove("w-auto","w-oak","w-walnut","w-white");document.body.classList.add("w-"+w);[].forEach.call($("woodSeg").children,function(b){b.classList.toggle("on",b.dataset.w===w)});try{localStorage.setItem(WOOD_KEY,w)}catch(e){}}
+applyWood(wood);[].forEach.call($("woodSeg").children,function(b){b.onclick=function(){applyWood(b.dataset.w)}});
 var GAR_KEY="bookshelf-v01-garland",garland=true;try{garland=localStorage.getItem(GAR_KEY)!=="off"}catch(e){}
 function addGar(r){if(garland){var g=document.createElement("i");g.className="x-gar";g.setAttribute("aria-hidden","true");r.appendChild(g)}}
 $("garBtn").setAttribute("aria-checked",garland?"true":"false");
@@ -1009,24 +1232,35 @@ function build3D(scene,b){
   var spine=b.spine?'<img src="'+im(b.spine)+'" alt="">':'<div class="sc" style="background:'+color+'">'+esc(b.title)+'</div>';
   var back=b.back?'<img src="'+im(b.back)+'" alt="">':(b.cover?'<img class="x-bb" src="'+im(b.cover)+'" alt="">':'')+
     (b.cover||b.desc?'<div class="x-bt"><b>'+esc(b.title)+'</b>'+(b.author?'<span>'+esc(b.author)+'</span>':'')+(b.desc?'<p>'+esc(b.desc)+'</p>':'')+'</div>':'');
-  scene.innerHTML='<div class="book" style="--d:'+d+'px;--hd:'+(d/2)+'px"><div class="bk">'+back+'</div><div class="tp"></div><div class="pg"></div><div class="sp">'+spine+'</div><div class="fr">'+front+'</div></div>';
+  scene.innerHTML='<div class="book" style="--d:'+d+'px;--hd:'+(d/2)+'px"><div class="bk">'+back+'</div><div class="tp"></div><div class="pg"></div><div class="sp">'+spine+'</div><div class="fr">'+front+'<i class="x-sheen"></i></div></div>';
   var book=scene.firstChild;
   if(!scene._s){
-    var s={a:-25,drag:false,x:0,last:0,scene:scene};
+    var s={a:-22,t:-8,v:0,tg:-22,drag:false,x:0,y:0,x0:0,y0:0,t0:0,last:0,scene:scene};
     scene._s=s;spinners.push(s);
-    scene.addEventListener("pointerdown",function(e){s.drag=true;s.x=e.clientX;s.last=performance.now();try{scene.setPointerCapture(e.pointerId)}catch(_){}});
-    scene.addEventListener("pointermove",function(e){if(!s.drag)return;s.a+=(e.clientX-s.x)*0.6;s.x=e.clientX;s.last=performance.now()});
-    var up=function(){s.drag=false;s.last=performance.now()};
+    scene.addEventListener("pointerdown",function(e){s.drag=true;s.x=s.x0=e.clientX;s.y=s.y0=e.clientY;s.t0=s.last=performance.now();s.v=0;try{scene.setPointerCapture(e.pointerId)}catch(_){}});
+    scene.addEventListener("pointermove",function(e){if(!s.drag)return;var dx=e.clientX-s.x,dy=e.clientY-s.y;s.a+=dx*0.55;s.v=s.v*0.4+dx*0.55*0.6;s.t=Math.max(-24,Math.min(14,s.t-dy*0.25));s.x=e.clientX;s.y=e.clientY;s.last=performance.now()});
+    var up=function(e){if(!s.drag)return;s.drag=false;var now=performance.now();
+      if(Math.abs(e.clientX-s.x0)<6&&Math.abs(e.clientY-s.y0)<6&&now-s.t0<300){s.v=0;s.tg=snapA(s.a)+180;s.flip=true}
+      else if(now-s.last>80)s.v=0;
+      s.last=now};
     scene.addEventListener("pointerup",up);scene.addEventListener("pointercancel",up);
   }
-  scene._s.book=book;scene._s.a=-25;
+  scene._s.book=book;scene._s.a=-22-180;scene._s.tg=-22;scene._s.v=0;scene._s.t=-8;scene._s.flip=true;scene._s.last=performance.now();
 }
+function snapA(a){return Math.round((a+22)/180)*180-22}
 function tick(){
   var now=performance.now();
   spinners.forEach(function(s){
     if(!s.book||!s.scene.offsetParent)return;
-    if(!s.drag&&now-s.last>1200)s.a+=0.35;
-    s.book.style.transform="rotateX(-8deg) rotateY("+s.a+"deg)";
+    if(!s.drag){
+      if(Math.abs(s.v)>0.2){s.a+=s.v;s.v*=0.94;s.tg=snapA(s.a+s.v*12);s.flip=false}
+      else{s.v=0;if(!s.flip&&!s.settled)s.tg=snapA(s.a);var idle=now-s.last>2600&&!RM?Math.sin((now-s.last-2600)/1400)*9:0;s.a+=(s.tg+idle-s.a)*0.09;if(Math.abs(s.tg-s.a)<1)s.flip=false}
+      s.t+=(-8-s.t)*0.08;
+    }
+    s.book.style.transform="rotateX("+s.t.toFixed(2)+"deg) rotateY("+s.a.toFixed(2)+"deg)";
+    var r=((s.a%360)+360)%360,c=Math.cos(r*Math.PI/180);
+    s.book.style.setProperty("--sh",(50+Math.sin(r*Math.PI/180)*90).toFixed(1)+"%");
+    s.scene.style.setProperty("--sw",(0.55+0.45*Math.abs(c)).toFixed(3));
   });
   requestAnimationFrame(tick);
 }
@@ -1051,7 +1285,6 @@ function optSeg(el,opts,val,cb){
     el.appendChild(b);
   });
 }
-function show(id,on){$(id).classList.toggle("on",on)}
 
 /* ---------- add flow ---------- */
 var draft=null,step=1;
@@ -1061,13 +1294,14 @@ var camStream=null,camMode="spine",camSrc=false,camTorch=false,camTry=0;
 function camPrep(){if(!draft)return;draft.auto=camMode==="spine";step=camMode==="spine"?2:1;camSrc=true}
 function camFallback(){stopCam();if(draft){camPrep();camSrc=false;gotoStep(step)}}
 function stopCam(){
-  camTry++;
+  camTry++;stopScan();
   if(camStream){camStream.getTracks().forEach(function(t){t.stop()});camStream=null}
   $("camVid").srcObject=null;camTorch=false;show("ovCam",false);document.body.classList.remove("x-cam");
 }
 function camRect(){
   var ov=$("ovCam"),W=ov.clientWidth,H=ov.clientHeight,w,h;
   if(camMode==="spine"){w=W*.22;h=H*.6}
+  else if(camMode==="isbn"){w=Math.min(W*.82,420);h=w*.42}
   else{w=W*.7;h=w*1.5;var mh=H*.56;if(h>mh){h=mh;w=h/1.5}}
   return{x:(W-w)/2,y:H*.46-h/2,w:w,h:h};
 }
@@ -1076,7 +1310,9 @@ function layoutCam(){
   var r=camRect(),f=$("camFrame");
   f.style.left=r.x+"px";f.style.top=r.y+"px";f.style.width=r.w+"px";f.style.height=r.h+"px";
   $("camHint").style.top=(r.y+r.h+14)+"px";
-  $("camHintT").textContent=camMode==="spine"?"Совмести корешок с рамкой":"Совмести обложку с рамкой";
+  $("camHintT").textContent=camMode==="spine"?"Совмести корешок с рамкой":camMode==="isbn"?"Наведи на штрихкод на задней обложке":"Совмести обложку с рамкой";
+  $("ovCam").classList.toggle("x-isbn",camMode==="isbn");
+  if(camMode==="isbn")startScan();else stopScan();
   [].forEach.call(document.querySelectorAll("#ovCam .x-cseg button"),function(b){b.setAttribute("aria-pressed",b.dataset.m===camMode?"true":"false")});
 }
 window.addEventListener("resize",layoutCam);
@@ -1096,6 +1332,51 @@ async function openCam(){
 }
 [].forEach.call(document.querySelectorAll("#ovCam .x-cseg button"),function(b){b.onclick=function(){camMode=b.dataset.m;layoutCam()}});
 $("camClose").onclick=function(){stopCam();draft=null;camSrc=false};
+/* ---------- ISBN barcode ---------- */
+var ZX="a/zxing.min.js",zxP=null,scanT=0,scanOn=false,scanBusy=false,bdet=null,zxR=null;
+function loadZX(){if(window.ZXing)return Promise.resolve();if(!zxP)zxP=new Promise(function(res,rej){var s=document.createElement("script");s.src=ZX;s.onload=res;s.onerror=function(){zxP=null;s.remove();rej(new Error("zx"))};document.head.appendChild(s)});return zxP}
+function isIsbn(t){t=String(t||"").replace(/\D/g,"");if(!/^97[89]\d{10}$/.test(t))return "";var s=0;for(var i=0;i<12;i++)s+=(+t[i])*(i%2?3:1);return (10-s%10)%10===+t[12]?t:""}
+async function decodeCanvas(c){
+  if(bdet===null){bdet=false;if("BarcodeDetector" in window){try{var f=await BarcodeDetector.getSupportedFormats();if(f.indexOf("ean_13")>=0)bdet=new BarcodeDetector({formats:["ean_13"]})}catch(e){}}}
+  if(bdet){try{var r=await bdet.detect(c);for(var i=0;i<r.length;i++){var v=isIsbn(r[i].rawValue);if(v)return v}}catch(e){}}
+  await loadZX();
+  if(!zxR){var h=new Map();h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13]);h.set(ZXing.DecodeHintType.TRY_HARDER,true);zxR=new ZXing.MultiFormatReader();zxR.setHints(h)}
+  try{var bm=new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(c)));return isIsbn(zxR.decode(bm).getText())}catch(e){return ""}
+}
+function grabFrame(){
+  var v=$("camVid"),VW=v.videoWidth,VH=v.videoHeight;if(!VW||!VH)return null;
+  var ov=$("ovCam"),W=ov.clientWidth,H=ov.clientHeight,s=Math.max(W/VW,H/VH),ox=(W-VW*s)/2,oy=(H-VH*s)/2,r=camRect();
+  var fx=Math.max(0,(r.x-ox)/s-20),fy=Math.max(0,(r.y-oy)/s-20),fw=Math.min(VW-fx,r.w/s+40),fh=Math.min(VH-fy,r.h/s+40),k=Math.min(1,1000/fw);
+  var c=document.createElement("canvas");c.width=Math.round(fw*k);c.height=Math.round(fh*k);c.getContext("2d").drawImage(v,fx,fy,fw,fh,0,0,c.width,c.height);return c;
+}
+function startScan(){if(scanOn)return;scanOn=true;loadZX().catch(function(){});tick();
+  function tick(){if(!scanOn)return;scanT=setTimeout(async function(){
+    if(!scanOn||scanBusy){tick();return}scanBusy=true;var code="";
+    try{var c=grabFrame();if(c)code=await decodeCanvas(c)}catch(e){}scanBusy=false;
+    if(code&&scanOn){onIsbn(code);return}tick()},220)}
+}
+function stopScan(){scanOn=false;clearTimeout(scanT)}
+async function lookupIsbn(code){
+  var g=fetch("https://www.googleapis.com/books/v1/volumes?q=isbn:"+code).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var v=d.items&&d.items[0]&&d.items[0].volumeInfo;if(!v)return null;var il=v.imageLinks||{},t=gUrl(il.thumbnail||il.smallThumbnail);return{title:v.title||"",author:(v.authors||[]).slice(0,2).join(", "),thumb:t,cover:t,g:!!t,pages:v.pageCount||0,desc:plain(v.description)}});
+  var o=fetch("https://openlibrary.org/api/books?bibkeys=ISBN:"+code+"&format=json&jscmd=data").then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){var x=d["ISBN:"+code];if(!x)return null;var cv=x.cover||{};return{title:x.title||"",author:(x.authors||[]).slice(0,2).map(function(a){return a.name}).join(", "),thumb:cv.medium||"",cover:cv.large||cv.medium||"",pages:x.number_of_pages||0,desc:""}});
+  var rs=await Promise.allSettled([g,o]);
+  if(rs[0].status==="rejected"&&rs[1].status==="rejected")throw new Error("net");
+  var a=rs[0].value,b=rs[1].value;if(!a&&!b)return null;var m=a||b;
+  if(a&&b){if(!m.cover&&b.cover){m.cover=b.cover;m.thumb=b.thumb;m.g=false}if(!m.pages)m.pages=b.pages;if(!m.author)m.author=b.author}
+  m.isbn=code;return m;
+}
+async function onIsbn(code){
+  stopScan();if(navigator.vibrate)try{navigator.vibrate(40)}catch(e){}
+  var d=draft||{status:"plan",display:"spine",color:COLORS[Math.floor(Math.random()*COLORS.length)]};
+  delete d.auto;d.isbn=code;draft=d;stopCam();
+  var my=++flow;match=null;hits=[];
+  show("ovFind",true);showRes(false);$("findSpine").removeAttribute("src");$("findStage").textContent="ISBN "+code;
+  var m=null;
+  try{m=await lookupIsbn(code)}catch(e){if(my!==flow)return;$("pickQ").value="";openPick("","Нет связи. Можно добавить вручную:");return}
+  if(my!==flow)return;
+  if(!m){$("pickQ").value="";openPick("","По штрихкоду "+code+" в каталогах пусто. Впишите сами:");return}
+  hits=[m];$("pickQ").value=m.title;setMatch(m);
+}
 $("camFlash").onclick=async function(){
   var tr=camStream&&camStream.getVideoTracks()[0];if(!tr)return;
   try{await tr.applyConstraints({advanced:[{torch:!camTorch}]});camTorch=!camTorch;$("camFlash").setAttribute("aria-pressed",camTorch?"true":"false")}catch(e){toast("Вспышка недоступна")}
@@ -1330,7 +1611,7 @@ $("addBook").onclick=function(){
   refreshPrev();
   if(!draft.title){$("fTitle").focus();toast("Введите название");return}
   draft.id="b"+Date.now().toString(36);delete draft.auto;
-  var nid=draft.id;books.push(draft);draft=null;persist();render();show("ovPrev",false);dropIn(nid);toast("Книга добавлена");
+  var nid=draft.id;draft.addedAt=Date.now();books.push(draft);draft=null;persist();render();show("ovPrev",false);dropIn(nid);toast("Книга добавлена");
 };
 $("prevCancel").onclick=function(){draft=null;show("ovPrev",false)};
 function dropIn(id){
@@ -1462,7 +1743,7 @@ $("manual").onsubmit=function(e){
   var d=draft||{status:"plan",display:"spine",color:COLORS[Math.floor(Math.random()*COLORS.length)]};
   d.title=t;d.author=$("mAuthor").value.trim();var pg=+$("mPages").value;if(pg>0)d.pages=Math.round(pg);
   delete d.auto;if(!d.cover)delete d.cover;d.id="b"+Date.now().toString(36);if(!d.status)d.status="plan";
-  books.push(normBook(d));flow++;pickN++;draft=null;match=null;
+  d.addedAt=Date.now();books.push(normBook(d));flow++;pickN++;draft=null;match=null;
   $("mTitle").value=$("mAuthor").value=$("mPages").value="";showManual(false);
   show("ovPick",false);show("ovFind",false);persist();render();dropIn(d.id);toast("Книга на полке");
 };
@@ -1506,6 +1787,7 @@ function cancelFind(){flow++;pickN++;clearTimeout(pickT);show("ovPick",false);sh
 $("pickBack").onclick=function(){if(match)show("ovPick",false);else cancelFind()};
 $("findClose").onclick=cancelFind;
 $("findOther").onclick=function(){openPick(null,"")};
+$("pickScan").onclick=function(){flow++;pickN++;show("ovPick",false);show("ovFind",false);if(!draft)draft={status:"plan",display:"spine",color:COLORS[Math.floor(Math.random()*COLORS.length)]};camMode="isbn";openCam()};
 function storeCover(url){
   return new Promise(function(res){
     var im=new Image();im.crossOrigin="anonymous";
@@ -1538,9 +1820,81 @@ $("findAdd").onclick=async function(){
   btn.disabled=false;btn.textContent=lab;
   if(my!==flow)return;
   delete d.auto;d.id="b"+Date.now().toString(36);
-  books.push(d);flow++;draft=null;match=null;
+  d.addedAt=Date.now();books.push(d);flow++;draft=null;match=null;
   persist();render();show("ovFind",false);dropIn(d.id);toast("Книга на полке");
 };
+
+/* ---------- pictures: story + poster ---------- */
+function loadImg(src){return new Promise(function(res){if(!src){res(null);return}var i=new Image();if(/^https?:/.test(src)&&src.indexOf(location.origin)!==0)i.crossOrigin="anonymous";i.onload=function(){res(i)};i.onerror=function(){res(null)};i.src=src})}
+function cssBg(cls,pseudo){var e=document.createElement("div");e.className=cls;e.style.cssText="position:absolute;left:-9999px;top:0;width:10px;height:10px";document.body.appendChild(e);var b=getComputedStyle(e,pseudo||null).backgroundImage;e.remove();var m=/url\(["']?(.*?)["']?\)/.exec(b||"");return m?m[1]:""}
+function fontsReady(){try{return Promise.all(["400 60px Prata","400 30px Geist","600 30px Geist"].map(function(f){return document.fonts.load(f,"Абв")})).catch(function(){})}catch(e){return Promise.resolve()}}
+function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}
+function wrapLines(x,text,maxW){var out=[];String(text).split(/\n+/).forEach(function(par){var w=par.split(/\s+/),line="";w.forEach(function(word){var t=line?line+" "+word:word;if(x.measureText(t).width>maxW&&line){out.push(line);line=word}else line=t});if(line)out.push(line)});return out}
+function shade(hex,k){var n=parseInt(String(hex||"#5a3a24").slice(1),16),r=n>>16,g=n>>8&255,b=n&255;function f(v){return Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)))}return "rgb("+f(r)+","+f(g)+","+f(b)+")"}
+var shotBlob=null,shotName="";
+function showShot(c,name){
+  c.toBlob(function(b){if(!b){toast("Не получилось нарисовать картинку");return}shotBlob=b;shotName=name;
+    var u=URL.createObjectURL(b),img=$("shotImg");if(img.dataset.u)URL.revokeObjectURL(img.dataset.u);img.dataset.u=u;img.src=u;
+    var can=false;try{can=!!(navigator.canShare&&navigator.canShare({files:[new File([b],name,{type:"image/png"})]}))}catch(e){}
+    $("shotShare").hidden=!can;show("ovShot",true)},"image/png");
+}
+$("shotClose").onclick=function(){show("ovShot",false)};
+$("shotShare").onclick=async function(){if(!shotBlob)return;try{await navigator.share({files:[new File([shotBlob],shotName,{type:"image/png"})]})}catch(e){if(e&&e.name!=="AbortError")toast("Не удалось открыть меню «Поделиться»")}};
+$("shotSave").onclick=function(){if(!shotBlob)return;var a=document.createElement("a");a.href=URL.createObjectURL(shotBlob);a.download=shotName;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},3000);toast("Картинка сохранена")};
+async function makeStory(b,quote){
+  if(!b)return;toast("Рисую картинку…");await fontsReady();
+  var W=1080,H=1920,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d"),col=bColor(b);
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,shade(col,-.35));g.addColorStop(1,shade(col,-.8));x.fillStyle=g;x.fillRect(0,0,W,H);
+  var rg=x.createRadialGradient(W/2,520,40,W/2,520,900);rg.addColorStop(0,"rgba(255,240,220,.16)");rg.addColorStop(1,"rgba(0,0,0,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
+  var cov=await loadImg(im(b.cover||"")),ch=620,cw=cov?ch*cov.naturalWidth/cov.naturalHeight:ch*.65,cx=(W-cw)/2,cy=170;
+  x.save();x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=50;x.shadowOffsetY=24;x.fillStyle=shade(col,-.1);rr(x,cx,cy,cw,ch,10);x.fill();x.restore();
+  if(cov){x.save();rr(x,cx,cy,cw,ch,10);x.clip();x.drawImage(cov,cx,cy,cw,ch);var sg=x.createLinearGradient(cx,0,cx+30,0);sg.addColorStop(0,"rgba(0,0,0,.28)");sg.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=sg;x.fillRect(cx,cy,30,ch);x.restore()}
+  else{x.fillStyle="#f3ead9";x.font="400 44px Prata";x.textAlign="center";wrapLines(x,b.title||"",cw-60).slice(0,4).forEach(function(l,i){x.fillText(l,W/2,cy+120+i*56)});x.textAlign="left"}
+  var top=cy+ch+110,bottom=H-330,maxW=W-200,fs=64,lines;
+  do{x.font="400 "+fs+"px Prata";lines=wrapLines(x,"«"+quote+"»",maxW);fs-=2}while(lines.length*fs*1.38>bottom-top&&fs>28);fs+=2;
+  var lh=fs*1.38,y0=top+Math.max(0,(bottom-top-lines.length*lh)/2)+fs;
+  x.fillStyle="#fbf3e6";x.textAlign="left";x.font="400 "+fs+"px Prata";lines.forEach(function(l,i){x.fillText(l,100,y0+i*lh)});
+  x.fillStyle="rgba(251,243,230,.5)";x.fillRect(100,bottom+48,64,3);
+  x.fillStyle="#fbf3e6";x.font="600 38px Geist";x.fillText(b.title||"",100,bottom+118);
+  x.fillStyle="rgba(251,243,230,.72)";x.font="400 32px Geist";x.fillText(b.author||"",100,bottom+166);
+  x.fillStyle="rgba(251,243,230,.45)";x.font="400 26px Geist";x.textAlign="center";x.fillText("Книжная полка",W/2,H-70);
+  showShot(c,"citata.png");
+}
+async function makePoster(){
+  toast("Рисую постер…");await fontsReady();
+  var dark=state.theme==="dark",W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");
+  var g=x.createLinearGradient(0,0,0,H);if(dark){g.addColorStop(0,"#2a1d17");g.addColorStop(1,"#140d0a")}else{g.addColorStop(0,"#f6eedf");g.addColorStop(1,"#e4d3b6")}x.fillStyle=g;x.fillRect(0,0,W,H);
+  var ink=dark?"#f3ead9":"#2b1d16",muted=dark?"rgba(243,234,217,.62)":"rgba(43,29,22,.6)";
+  var ob=onlyBooks(),done=ob.filter(function(b){return b.status==="done"}).length,pgs=ob.reduce(function(a,b){return a+(b.status==="done"?(+b.pages||0):0)},0);
+  x.fillStyle=ink;x.font="400 76px Prata";x.fillText("Моя книжная полка",72,150);
+  x.fillStyle=muted;x.font="400 32px Geist";x.fillText(ob.length+" "+plural(ob.length,"книга","книги","книг")+" · прочитано "+done+(pgs?" · "+pgs.toLocaleString("ru-RU")+" стр.":""),72,206);
+  var plank=await loadImg(cssBg("shelf","::after")),items=books.slice(),imgs=await Promise.all(items.map(function(b){
+    if(isDecor(b))return loadImg(cssBg("x-dimg x-k-"+b.kind));var d=effDisp(b);return loadImg(im(d==="cover"?(b.cover||""):(b.spine||"")))}));
+  var L=72,R=W-72,top=260,bot=H-110,SW=R-L,lay,k=2.1;
+  function layout(k){var rows=[],row={items:[],w:0,h:0};items.forEach(function(b,i){var w,h,I=imgs[i];
+      if(isDecor(b)){var D=DECOR[b.kind],sz={s:.8,m:1,l:1.2}[b.size]||1;h=D.h*k*.82*sz;w=h*(I?I.naturalWidth/I.naturalHeight:D.asp)}
+      else{var bh=(SIZE_H[b.size]||150)*k*.92,d=effDisp(b);if(d==="cover"){h=bh;w=h*(I?I.naturalWidth/I.naturalHeight:(b.coverAspect||.65))}else if(d==="flat"){w=bh*.72;h=bh*(b.spineAspect||.15)}else{h=bh;w=h*(I?I.naturalWidth/I.naturalHeight:(b.spineAspect||.15))}}
+      if(row.items.length&&row.w+w>SW-24){rows.push(row);row={items:[],w:0,h:0}}row.items.push({b:b,I:I,w:w,h:h});row.w+=w+4;row.h=Math.max(row.h,h)});
+    if(row.items.length)rows.push(row);return rows}
+  for(;k>.6;k-=.1){lay=layout(k);if(lay.reduce(function(a,r){return a+r.h+70},0)<=bot-top)break}
+  var tot=lay.reduce(function(a,r){return a+r.h+70},0),y=top+Math.max(0,(bot-top-tot)/2);
+  lay.forEach(function(row){
+    var base=y+row.h,xx=L+12+Math.max(0,(SW-24-row.w)/2);
+    if(plank)x.drawImage(plank,L-20,base-6,SW+40,40);else{x.fillStyle=dark?"#4a3426":"#a77b52";x.fillRect(L-20,base,SW+40,22)}
+    row.items.forEach(function(it){var b=it.b,I=it.I,w=it.w,h=it.h,X=xx,Y=base-h;
+      x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=14;x.shadowOffsetX=4;x.shadowOffsetY=2;
+      if(isDecor(b)){x.shadowColor="rgba(0,0,0,0)";if(I)x.drawImage(I,X,Y,w,h)}
+      else if(effDisp(b)==="flat"&&I){x.translate(X,base);x.rotate(-Math.PI/2);x.drawImage(I,0,0,h,w)}
+      else if(I)x.drawImage(I,X,Y,w,h);
+      else{x.fillStyle=bColor(b);x.fillRect(X,Y,w,h);x.shadowColor="rgba(0,0,0,0)";var sg=x.createLinearGradient(X,0,X+w,0);sg.addColorStop(0,"rgba(0,0,0,.25)");sg.addColorStop(.3,"rgba(255,255,255,.08)");sg.addColorStop(1,"rgba(0,0,0,.3)");x.fillStyle=sg;x.fillRect(X,Y,w,h);
+        var flat=effDisp(b)==="flat",len=flat?w:h,thick=flat?h:w;
+        if(flat)x.translate(X+14,Y+h/2);else{x.translate(X+w/2,base-14);x.rotate(-Math.PI/2)}
+        x.fillStyle="#f3ead9";var f=Math.min(thick*.42,30);x.font="400 "+f+"px Prata";x.textBaseline="middle";var full=b.title||"",t=full;while(x.measureText(t).width>len-28&&t.length>3)t=t.slice(0,-2);if(t!==full)t=t.replace(/\s+$/,"")+"…";x.fillText(t,0,0)}
+      x.restore();xx+=w+4});
+    y=base+70});
+  x.fillStyle=muted;x.font="400 26px Geist";x.textAlign="center";x.fillText(new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}),W/2,H-52);
+  showShot(c,"polka.png");
+}
 
 /* ---------- book modal ---------- */
 var cur=null;
@@ -1572,7 +1926,7 @@ function setPage(v){
   else if(v>0&&cur.status==="plan"){cur.status="reading";seg($("bookSeg"),cur.status,statusCb)}
   persist();fillProg();
 }
-function statusCb(v){if(v==="done"&&cur.status!=="done")cur.doneAt=Date.now();cur.status=v;if(v==="done"&&+cur.pages>0)cur.page=+cur.pages;persist();render();fillProg()}
+function statusCb(v){if(v==="done"&&cur.status!=="done"){cur.doneAt=Date.now();celebrate()}cur.status=v;if(v==="done"&&+cur.pages>0)cur.page=+cur.pages;persist();render();fillProg()}
 $("pRange").oninput=function(){setPage(this.value)};
 $("pRange").onchange=function(){render()};
 $("pPage").onchange=function(){setPage(this.value);render()};
@@ -1583,7 +1937,9 @@ function fillQuotes(){
   qs.forEach(function(t,i){var f=document.createElement("blockquote");f.className="x-q";f.textContent=t;
     var d=document.createElement("button");d.type="button";d.setAttribute("aria-label","Удалить цитату");d.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>';
     d.onclick=function(){var prev=qs.slice();qs.splice(i,1);cur.quotes=qs;persist();fillQuotes();var c=cur;toast("Цитата удалена",function(){c.quotes=prev;persist();if(cur===c)fillQuotes()})};
-    f.appendChild(d);l.appendChild(f)});
+    var sb=document.createElement("button");sb.type="button";sb.className="x-qs";sb.setAttribute("aria-label","Картинка для сторис");sb.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-share-network"/></svg>';
+    sb.onclick=function(){makeStory(cur,t)};
+    f.appendChild(sb);f.appendChild(d);l.appendChild(f)});
 }
 $("qAdd").onclick=function(){var v=$("qNew").value.trim();if(!v){$("qNew").focus();return}
   cur.quotes=(cur.quotes||[]).concat([v]);$("qNew").value="";persist();fillQuotes();toast("Цитата сохранена")};
@@ -1593,13 +1949,17 @@ function fillBook(){
   build3D($("bookScene"),cur);
   if(!fillBook.same)setPane("main");fillBook.same=false;
   fillRate();fillProg();fillQuotes();$("nText").value=cur.notes||"";$("nSaved").textContent="Заметка сохраняется сама";
-  $("bTitle").textContent=cur.title;$("bAuthor").textContent=cur.author||"Автор не указан";
+  $("bTitle").textContent=cur.title;$("bAuthor").textContent=(cur.author||"Автор не указан")+(serOf(cur)?" · "+serOf(cur)+(cur.seriesNo?", №"+cur.seriesNo:""):"");
+  $("sName").value=cur.series||"";$("sNo").value=cur.seriesNo||"";
+  var dl=$("sList");dl.innerHTML="";var seen={};onlyBooks().forEach(function(b){var n=serOf(b);if(n&&!seen[n]){seen[n]=1;var o=document.createElement("option");o.value=n;dl.appendChild(o)}});
   seg($("bookSeg"),cur.status,statusCb);
   optSeg($("dispSeg"),DISPS,cur.display||"spine",function(v){cur.display=v;persist();render()});
   optSeg($("bSizeSeg"),SIZES,SIZE_H[cur.size]?cur.size:"auto",function(v){cur.size=v;persist();render()});
   var i=books.indexOf(cur);$("left").disabled=i<=0;$("right").disabled=i>=books.length-1;
 }
-function move(d){var i=books.indexOf(cur),j=i+d;if(j<0||j>=books.length)return;books.splice(i,1);books.splice(j,0,cur);persist();render();fillBook.same=true;fillBook()}
+function move(d){if(view.sort!=="manual"){view.sort="manual";saveView();toast("Включён свой порядок")}var i=books.indexOf(cur),j=i+d;if(j<0||j>=books.length)return;books.splice(i,1);books.splice(j,0,cur);persist();render();fillBook.same=true;fillBook()}
+var serT;function serSave(){var c=cur;clearTimeout(serT);serT=setTimeout(function(){if(!c)return;var n=$("sName").value.trim(),no=Math.round(+$("sNo").value)||0;c.series=n||undefined;c.seriesNo=n&&no>0?Math.min(999,no):undefined;persist();if(cur===c)$("bAuthor").textContent=(c.author||"Автор не указан")+(n?" · "+n+(c.seriesNo?", №"+c.seriesNo:""):"");render()},350)}
+$("sName").oninput=serSave;$("sNo").oninput=serSave;
 $("left").onclick=function(){move(-1)};$("right").onclick=function(){move(1)};
 $("del").onclick=function(){
   if(!confirm("Удалить «"+cur.title+"» с полки?"))return;
@@ -1608,13 +1968,13 @@ $("del").onclick=function(){
 $("bookClose").onclick=function(){show("ovBook",false);render()};
 
 /* ---------- settings ---------- */
-function openSheet(){
+function openSheet(){$("sheetBg").classList.remove("x-out");
   var ob=onlyBooks(),c={plan:0,reading:0,done:0};ob.forEach(function(b){c[b.status]=(c[b.status]||0)+1});
   $("stats").innerHTML='<div><b>'+ob.length+'</b><span>всего</span></div><div><b>'+c.plan+'</b><span>хочу прочитать</span></div><div><b>'+c.reading+'</b><span>читаю</span></div><div><b>'+c.done+'</b><span>прочитано</span></div>';
   optSeg($("viewSeg"),VIEWS,view.view,function(v){view.view=v;saveView();render()});
-  $("sheetBg").classList.add("on");
+  show("sheetBg",true);
 }
-function closeSheet(){$("sheetBg").classList.remove("on")}
+function closeSheet(){show("sheetBg",false)}
 $("gear").onclick=openSheet;$("sheetClose").onclick=closeSheet;
 $("sheetBg").onclick=function(e){if(e.target===this)closeSheet()};
 $("sfSave").onclick=function(){$("save").onclick()};
@@ -1639,7 +1999,7 @@ $("load").onchange=function(){
         if(isDecor(b))return{id:b.id||"x"+i+Date.now().toString(36),type:"decor",kind:b.kind,size:b.size||"m"};
         return{id:b.id||"i"+i+Date.now().toString(36),title:String(b.title),author:String(b.author||""),
           status:["plan","reading","done"].indexOf(b.status)>=0?b.status:"plan",
-          color:b.color||COLORS[i%COLORS.length],cover:b.cover,spine:b.spine,back:b.back||undefined,desc:b.desc?String(b.desc):undefined,pages:b.pages||undefined,page:b.page||undefined,quotes:Array.isArray(b.quotes)?b.quotes.map(String):undefined,notes:b.notes?String(b.notes):undefined,doneAt:b.doneAt||undefined,rating:(+b.rating>=1&&+b.rating<=10)?Math.round(+b.rating):undefined,spineAspect:b.spineAspect,coverAspect:b.coverAspect,size:SIZE_H[b.size]?b.size:"auto",display:b.display};
+          color:b.color||COLORS[i%COLORS.length],cover:b.cover,spine:b.spine,back:b.back||undefined,desc:b.desc?String(b.desc):undefined,pages:b.pages||undefined,page:b.page||undefined,quotes:Array.isArray(b.quotes)?b.quotes.map(String):undefined,notes:b.notes?String(b.notes):undefined,doneAt:b.doneAt||undefined,isbn:b.isbn?String(b.isbn):undefined,series:b.series?String(b.series).slice(0,80):undefined,seriesNo:+b.seriesNo>0?Math.round(+b.seriesNo):undefined,addedAt:+b.addedAt||undefined,rating:(+b.rating>=1&&+b.rating<=10)?Math.round(+b.rating):undefined,spineAspect:b.spineAspect,coverAspect:b.coverAspect,size:SIZE_H[b.size]?b.size:"auto",display:b.display};
       }).map(normBook);
       persist();render();closeSheet();toast("Загружено книг: "+onlyBooks().length);
     }catch(e){toast("Не удалось прочитать файл")}
@@ -1650,7 +2010,7 @@ $("load").onchange=function(){
 /* ---------- arrange mode ---------- */
 var arranging=false;
 function setArrange(on){arranging=on;document.body.classList.toggle("x-arr",on);$("arrange").setAttribute("aria-pressed",on?"true":"false");if(!on)endDrag()}
-$("arrange").onclick=function(){if(tab!=="lib")setTab("lib");setArrange(!arranging)};
+$("arrange").onclick=function(){if(tab!=="lib")setTab("lib");if(view.sort!=="manual"&&!arranging){view.sort="manual";saveView();render();toast("Включён свой порядок — можно расставлять")}setArrange(!arranging)};
 $("arrDone").onclick=function(){setArrange(false)};
 [].forEach.call(document.querySelectorAll("#trayRow [data-add]"),function(btn){
   btn.onclick=function(){
@@ -1690,7 +2050,7 @@ function showMark(d){
   mark.style.top=(d.before&&!stk?r.top:rr.top)+"px";mark.style.height=Math.max(30,(stk?rr.height:r.height))+"px";
 }
 box.addEventListener("pointerdown",function(e){
-  if(tab!=="lib"||drag||e.button>0)return;
+  if(tab!=="lib"||drag||e.button>0||view.sort!=="manual")return;
   var el=e.target.closest("[data-id]");if(!el||!box.contains(el))return;
   drag={id:el.dataset.id,el:el,x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,pid:e.pointerId,on:false};
   drag.timer=setTimeout(function(){
@@ -1744,7 +2104,37 @@ loadStored().then(function(arr){
 });
 try{if(!localStorage.getItem("bookshelf-v01-hint")){setTimeout(function(){toast("Зажмите книгу или вещь, чтобы переставить")},1200);localStorage.setItem("bookshelf-v01-hint","1")}}catch(e){}
 if(!window.__SINGLE&&"serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){try{navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}}
-window.__polka={persistNow:persistNow,openPick:openPick,openBook:openBook,setPane:setPane,setTab:setTab,applyTheme:applyTheme,render:render,view:view,get books(){return books}};
+/* ===== v0.8 motion ===== */
+function celebrate(){if(RM)return;var c=document.createElement("div");c.className="x-conf";var cols=["#d9b56a","#f3e2b6","#7a2632","#2f4a3a","#c98a3a","#fbf3e6"];
+  for(var i=0;i<46;i++){var e=document.createElement("i"),a=Math.random()*Math.PI*2,d=120+Math.random()*190;e.style.background=cols[i%cols.length];e.style.setProperty("--x",Math.cos(a)*d+"px");e.style.setProperty("--y",(Math.sin(a)*d+140)+"px");e.style.setProperty("--r",(Math.random()*720-360)+"deg");e.style.animationDelay=(Math.random()*.08)+"s";c.appendChild(e)}
+  document.body.appendChild(c);if(navigator.vibrate)try{navigator.vibrate([10,40,10])}catch(_){}setTimeout(function(){c.remove()},1600);toast("Ещё одна прочитана!")}
+var scrT=false;window.addEventListener("scroll",function(){var on=window.scrollY>12;if(on!==scrT){scrT=on;document.body.classList.toggle("x-scr",on)}},{passive:true});
+
+var xaT;function xAnim(){document.body.classList.add("x-anim");clearTimeout(xaT);xaT=setTimeout(function(){document.body.classList.remove("x-anim")},1400)}
+xAnim();
+var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function show(id,on){var el=$(id);if(!el)return;clearTimeout(el._xt);
+  if(on){el.classList.remove("x-out");el.classList.add("on");return}
+  if(!el.classList.contains("on"))return;
+  if(RM){el.classList.remove("on");return}
+  el.classList.add("x-out");el._xt=setTimeout(function(){el.classList.remove("on","x-out");el.style.removeProperty("--dy");[].forEach.call(el.querySelectorAll(".card,.sheet"),function(c){c.style.transform=""})},290)}
+function sheetDrag(sh,onClose){
+  var st=null;
+  sh.addEventListener("pointerdown",function(e){var r=sh.getBoundingClientRect();if(e.clientY-r.top>56&&sh.scrollTop>0)return;if(e.target.closest("input,textarea,select,button,.x-rate,.seg,[type=range]"))return;if(e.clientY-r.top>56)return;st={y:e.clientY,t:Date.now(),dy:0,id:e.pointerId};sh.classList.add("x-dragsheet");try{sh.setPointerCapture(e.pointerId)}catch(_){}});
+  sh.addEventListener("pointermove",function(e){if(!st||e.pointerId!==st.id)return;st.dy=Math.max(0,e.clientY-st.y);sh.style.transform="translateY("+st.dy+"px)"});
+  function end(e){if(!st)return;var v=st.dy/Math.max(1,Date.now()-st.t),dy=st.dy;sh.classList.remove("x-dragsheet");st=null;
+    if(dy>110||(v>.6&&dy>30)){sh.parentNode.style.setProperty("--dy",dy+"px");onClose()}
+    else{sh.style.transition="transform .45s var(--ease-spring)";sh.style.transform="";setTimeout(function(){sh.style.transition=""},460)}}
+  sh.addEventListener("pointerup",end);sh.addEventListener("pointercancel",end);
+}
+(function(){
+  var tb=$("tabs"),pb=document.createElement("i");pb.className="x-pillbg";pb.setAttribute("aria-hidden","true");tb.insertBefore(pb,tb.firstChild);
+  window.movePill=function(){var on=tb.querySelector("button.on");if(!on)return;pb.style.width=on.offsetWidth+"px";pb.style.transform="translateX("+on.offsetLeft+"px)"};
+  setTimeout(movePill,50);window.addEventListener("resize",movePill);
+  var bc=document.querySelector("#ovBook .card");if(bc)sheetDrag(bc,function(){$("bookClose").click()});
+  var sh=document.querySelector("#sheetBg .sheet");if(sh)sheetDrag(sh,function(){closeSheet()});
+})();
+window.__polka={persistNow:persistNow,makeStory:makeStory,makePoster:makePoster,onIsbn:onIsbn,decodeCanvas:decodeCanvas,lookupIsbn:lookupIsbn,openPick:openPick,openBook:openBook,setPane:setPane,setTab:setTab,applyTheme:applyTheme,render:render,view:view,get books(){return books}};
 })();
 </script>
 </body>
